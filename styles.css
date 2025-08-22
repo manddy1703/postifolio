@@ -1,0 +1,180 @@
+:root{
+  --bg: #0e0e10;           /* preto profundo */
+  --bg-alt: #141416;
+  --text: #e8e6e3;         /* neutro quente */
+  --muted: #b5b1aa;
+  --card: #191a1d;
+  --line: #2a2b2f;
+  --red: #b3132b;          /* vermelho sangue */
+  --red-soft: #8e0f22;
+  --shadow: 0 10px 30px rgb(0 0 0 / 40%);
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"Merriweather", Georgia, "Times New Roman", serif;
+  color:var(--text);
+  background: radial-gradient(1200px 800px at 80% -10%, rgba(179,19,43,0.12), transparent 60%) , var(--bg);
+  line-height:1.6;
+}
+
+.container{width:min(1100px, 92%); margin-inline:auto}
+
+.site-header{
+  position:relative;
+  background:
+    linear-gradient(180deg, rgba(0,0,0,.55), rgba(0,0,0,0)),
+    url('assets/hero.jpg') center/cover no-repeat;
+  border-bottom:1px solid var(--line);
+}
+
+.nav{
+  display:flex; align-items:center; justify-content:space-between;
+  gap:1rem; padding:1rem 1.2rem;
+  background:linear-gradient(180deg, rgba(0,0,0,.65), rgba(0,0,0,0));
+}
+.logo{
+  font-family:"Playfair Display", Georgia, serif;
+  font-weight:700; letter-spacing:.18em;
+  text-decoration:none; color:var(--text); font-size:1.1rem;
+  border:1px solid var(--text); padding:.2rem .5rem;
+}
+.nav__links{
+  display:flex; gap:1rem; list-style:none; margin:0; padding:0;
+}
+.nav__links a{
+  color:var(--text); text-decoration:none; padding:.4rem .6rem; border-radius:999px;
+}
+.nav__links a:hover{ background:rgba(255,255,255,.07)}
+.nav__toggle{ display:none; background:none; border:1px solid var(--line); color:var(--text); padding:.4rem .6rem; border-radius:8px}
+.actions{display:flex; align-items:center; gap:.6rem}
+
+.hero{
+  display:grid; grid-template-columns:1.1fr .9fr; gap:2rem;
+  align-items:center; padding:7rem 1.2rem 5rem; min-height:60vh;
+}
+.hero__title{
+  font-family:"Playfair Display", Georgia, serif;
+  font-size: clamp(2.4rem, 6vw, 4.8rem);
+  margin:0 0 .6rem;
+  line-height:1.1;
+}
+.hero__subtitle{max-width:40ch; color:var(--muted); margin:0 0 1.2rem}
+.hero__image{
+  aspect-ratio: 4/3; border:1px solid var(--line);
+  background:
+    radial-gradient(180px 120px at 30% 20%, rgba(179,19,43,.25), transparent 60%),
+    linear-gradient(145deg, #0d0d0f 0%, #141418 100%);
+  border-radius:18px; box-shadow: var(--shadow);
+}
+.hero__image {
+  aspect-ratio: 4/3;
+  border:1px solid var(--line);
+  border-radius:18px;
+  box-shadow: var(--shadow);
+
+  background: url("img/when-did-you-feel-most-attracted-to-joe-v0-xdboi4wuz4cc1.webp") center/cover no-repeat;
+}
+
+
+.section{padding:4rem 0}
+.section--about{padding-top:3rem}
+.section--alt{background:linear-gradient(180deg, rgba(179,19,43,.06), transparent)}
+.section__header h2{
+  font-family:"Playfair Display", Georgia, serif;
+  font-size: clamp(1.6rem, 2.5vw, 2.2rem);
+  margin:0 0 .5rem;
+}
+.lead{font-size:1.05rem}
+.muted{color:var(--muted)}
+
+.grid{display:grid; gap:1.2rem}
+.grid--two{grid-template-columns: repeat(2, 1fr)}
+.grid--three{grid-template-columns: repeat(3, 1fr)}
+@media (max-width: 900px){
+  .hero{grid-template-columns:1fr; padding-top:5rem}
+  .grid--two{grid-template-columns:1fr}
+  .grid--three{grid-template-columns: repeat(2, 1fr)}
+}
+@media (max-width: 560px){
+  .grid--three{grid-template-columns:1fr}
+  .nav__links{display:none}
+  .nav__toggle{display:inline-block}
+}
+
+.card{
+  background: linear-gradient(180deg, rgba(255,255,255,.02), rgba(255,255,255,.0));
+  border:1px solid var(--line); border-radius:18px; padding:1rem 1.2rem; box-shadow:var(--shadow);
+}
+
+.character{
+  display:grid; grid-template-rows:auto 1fr; border:1px solid var(--line);
+  background:var(--card); border-radius:18px; overflow:hidden; box-shadow:var(--shadow);
+  transition: transform .2s ease, border-color .2s ease;
+}
+.character:hover{ transform: translateY(-3px); border-color: rgba(179,19,43,.5)}
+.character__media img{ width:100%; height:320px; object-fit:cover; display:block }
+.character__body{ padding:1rem 1.1rem }
+.character h3{ margin:.2rem 0 .1rem; font-family:"Playfair Display", Georgia, serif }
+.role{ color:var(--muted); margin:.1rem 0 .6rem; font-size:.95rem }
+
+.list{ margin:.4rem 0; padding-left:1rem }
+.list li{ margin:.2rem 0 }
+
+.toolbar{
+  display:flex; gap:1rem; align-items:center; justify-content:space-between;
+  margin: .6rem 0 1rem;
+}
+.filters{display:flex; gap:.5rem; flex-wrap:wrap}
+.chip{
+  border:1px solid var(--line); background:transparent; color:var(--text);
+  padding:.35rem .7rem; border-radius:999px; cursor:pointer;
+}
+.chip.is-active, .chip:hover{ border-color:var(--red); color:#fff; background:linear-gradient(180deg, var(--red), var(--red-soft))}
+
+.input{
+  width: min(340px, 100%); background:#0f0f12; color:var(--text); border:1px solid var(--line);
+  border-radius:12px; padding:.55rem .75rem; outline:none;
+}
+.input:focus{ border-color:var(--red) }
+
+.btn{
+  display:inline-block; border:none; cursor:pointer; border-radius:12px;
+  padding:.6rem 1rem; font-weight:700; letter-spacing:.02em
+}
+.btn.primary{
+  color:#fff; background:linear-gradient(180deg, var(--red), var(--red-soft));
+  box-shadow: 0 6px 20px rgba(179,19,43,.35);
+}
+.btn.ghost{ background:transparent; color:var(--text); border:1px solid var(--line) }
+.btn.sm{ padding:.4rem .6rem; font-size:.9rem }
+
+.form{ border:1px solid var(--line); padding:1rem; border-radius:18px; background:var(--card); box-shadow:var(--shadow)}
+.form__field{ display:flex; flex-direction:column; gap:.4rem; margin:.4rem 0 }
+.form__field input, .form__field textarea{
+  background:#0f0f12; color:var(--text); border:1px solid var(--line);
+  border-radius:12px; padding:.7rem .8rem; outline:none;
+}
+.form__field input:focus, .form__field textarea:focus{ border-color:var(--red) }
+
+.site-footer{ border-top:1px solid var(--line); padding:1rem 0; background:var(--bg-alt) }
+.footer__inner{ display:flex; align-items:center; justify-content:space-between; gap:1rem }
+
+.modal{
+  background:var(--card); color:var(--text); border:1px solid var(--line);
+  border-radius:16px; padding:1.2rem 1rem; width:min(560px, 92%);
+  box-shadow: var(--shadow);
+}
+.modal::backdrop{ background: rgba(0,0,0,.65) }
+
+.theme--light{
+  --bg: #f7f6f4;
+  --bg-alt: #f2f0ee;
+  --text: #231f20;
+  --muted: #544f4a;
+  --card: #ffffff;
+  --line: #e1ddd8;
+  --shadow: 0 8px 30px rgba(0,0,0,.08);
+}

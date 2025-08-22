@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Portfólio — YOU (Netflix)</title>
+
+  <!-- Fontes clássicas -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Merriweather:wght@300;400;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header" id="topo">
+    <nav class="nav">
+      <a class="logo" href="#topo" aria-label="YOU - Início">YOU</a>
+      <button class="nav__toggle" id="menuToggle" aria-label="Abrir menu">☰</button>
+      <ul class="nav__links" id="navLinks">
+        <li><a href="#sobre">Sobre</a></li>
+        <li><a href="#personagens">Personagens</a></li>
+        <li><a href="#curiosidades">Curiosidades</a></li>
+        <li><a href="#contato">Contato</a></li>
+      </ul>
+      <div class="actions">
+        <button id="themeToggle" class="btn ghost" aria-label="Alternar tema">◐</button>
+      </div>
+    </nav>
+
+    <div class="hero">
+      <div class="hero__content">
+        <h1 class="hero__title">YOU</h1>
+        <p class="hero__subtitle">Obsessão, segredos e consequências em uma narrativa tensa e sedutora.</p>
+        <a href="#personagens" class="btn primary">Explorar personagens</a>
+      </div>
+      <div class="hero__image" role="img/when-did-you-feel-most-attracted-to-joe-v0-xdboi4wuz4cc1.webp" aria-label="Poster estilizado da série YOU"></div>
+    </div>
+  </header>
+
+  <main>
+    <!-- SOBRE -->
+    <section id="sobre" class="section section--about container">
+      <header class="section__header">
+        <h2>Sobre a série</h2>
+        <p class="lead">
+          <strong>YOU</strong> acompanha <em>Joe Goldberg</em>, um homem inteligente e carismático cujo amor
+          rapidamente se torna obsessão. A série investiga a psicologia do desejo, os limites da intimidade e
+          até onde alguém pode ir para proteger a própria versão de “amor”. Ao longo das temporadas, mudam-se
+          as cidades, os relacionamentos e as máscaras — mas a busca de Joe por controle e pertencimento
+          permanece constante.
+        </p>
+      </header>
+
+      <div class="grid grid--two">
+        <article class="card">
+          <h3>Clima & Estética</h3>
+          <p>
+            Tons neutros, contrastes fortes com vermelho profundo e preto evocam tensão — uma carta de amor
+            ao suspense contemporâneo. Este portfólio usa tipografia clássica e um layout editorial para
+            destacar a dualidade entre romance e perigo.
+          </p>
+        </article>
+        <article class="card">
+          <h3>Temas Centrais</h3>
+          <ul class="list">
+            <li>Obessão vs. afeto genuíno</li>
+            <li>Privacidade, vigilância e identidades digitais</li>
+            <li>Autoengano e narrativas que contamos sobre nós mesmos</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- PERSONAGENS -->
+    <section id="personagens" class="section container">
+      <header class="section__header">
+        <h2>Personagens</h2>
+        <p class="muted">Filtre por temporada ou pesquise um nome.</p>
+        <div class="toolbar">
+          <div class="filters">
+            <button class="chip is-active" data-season="all">Todas</button>
+            <button class="chip" data-season="1">T1</button>
+            <button class="chip" data-season="2">T2</button>
+            <button class="chip" data-season="3">T3</button>
+            <button class="chip" data-season="4">T4</button>
+          </div>
+          <input id="search" class="input" type="search" placeholder="Pesquisar personagem..." />
+        </div>
+      </header>
+
+      <div id="cards" class="grid grid--three">
+        <!-- Joe -->
+        <article class="character" data-name="joe goldberg" data-season="1,2,3,4">
+          <div class="character__media">
+            <img src="img/when-did-you-feel-most-attracted-to-joe-v0-xdboi4wuz4cc1.webp" alt="Joe Goldberg" loading="lazy" />
+          </div>
+          <div class="character__body">
+            <h3>Joe Goldberg</h3>
+            <p class="role">Protagonista</p>
+            <p>Charmoso, meticuloso e profundamente contraditório. Seu amor romântico frequentemente encobre
+              vigilância, manipulação e violência.</p>
+            <button class="btn ghost sm" data-modal="joe">Saiba mais</button>
+          </div>
+        </article>
+
+        <!-- Beck -->
+        <article class="character" data-name="guinevere beck" data-season="1">
+          <div class="character__media">
+            <img src="img/Guinevere_Beck1.webp" alt="Guinevere Beck" loading="lazy" />
+          </div>
+          <div class="character__body">
+            <h3>Guinevere Beck</h3>
+            <p class="role">Escritora • T1</p>
+            <p>Talentosa e vulnerável, torna-se alvo da idealização de Joe — e da sua vigilância.</p>
+            <button class="btn ghost sm" data-modal="beck">Saiba mais</button>
+          </div>
+        </article>
+
+        <!-- Love -->
+        <article class="character" data-name="love quinn" data-season="2,3">
+          <div class="character__media">
+            <img src="img/Love-quinn.webp" alt="Love Quinn" loading="lazy" />
+          </div>
+          <div class="character__body">
+            <h3>Love Quinn</h3>
+            <p class="role">Cozinheira • T2–T3</p>
+            <p>Carismática e imprevisível, espelha a escuridão de Joe de maneiras surpreendentes.</p>
+            <button class="btn ghost sm" data-modal="love">Saiba mais</button>
+          </div>
+        </article>
+
+        <!-- Candace -->
+        <article class="character" data-name="candace stone" data-season="1,2">
+          <div class="character__media">
+            <img src="img/Amy_Adam.webp" alt="Candace Stone" loading="lazy" />
+          </div>
+          <div class="character__body">
+            <h3>Candace Stone</h3>
+            <p class="role">Ex de Joe • T1–T2</p>
+            <p>Figura-chave do passado, retorna para confrontar verdades incômodas.</p>
+            <button class="btn ghost sm" data-modal="candace">Saiba mais</button>
+          </div>
+        </article>
+
+        <!-- Forty -->
+        <article class="character" data-name="forty quinn" data-season="2">
+          <div class="character__media">
+            <img src="img/jamesscully_interview_v3.00_00_05_09.still009.webp" alt="Forty Quinn" loading="lazy" />
+          </div>
+          <div class="character__body">
+            <h3>Forty Quinn</h3>
+            <p class="role">Irmão de Love • T2</p>
+            <p>Instável e criativo, busca validação e significado no caos de LA.</p>
+            <button class="btn ghost sm" data-modal="forty">Saiba mais</button>
+          </div>
+        </article>
+
+        <!-- Marienne -->
+        <article class="character" data-name="marienne bellamy" data-season="3,4">
+          <div class="character__media">
+            <img src="img/Marienne-You-faa9fe4.jpg" alt="Marienne Bellamy" loading="lazy" />
+          </div>
+          <div class="character__body">
+            <h3>Marienne Bellamy</h3>
+            <p class="role">Bibliotecária • T3–T4</p>
+            <p>Forte e sensível, vê além das fachadas — inclusive as de Joe.</p>
+            <button class="btn ghost sm" data-modal="marienne">Saiba mais</button>
+          </div>
+        </article>
+
+        <!-- Kate -->
+        <article class="character" data-name="kate galvin" data-season="4">
+          <div class="character__media">
+            <img src="img/images.jpeg" alt="Kate Galvin" loading="lazy" />
+          </div>
+          <div class="character__body">
+            <h3>Kate</h3>
+            <p class="role">Curadora • T4</p>
+            <p>Perspicaz e reservada, confronta Joe com limites e poder.</p>
+            <button class="btn ghost sm" data-modal="kate">Saiba mais</button>
+          </div>
+        </article>
+
+        <!-- Nadia -->
+        <article class="character" data-name="nadia" data-season="4">
+          <div class="character__media">
+            <img src="img/you-s4-e3-00-10-51-19-r-6408bd3eb5299.jpg" alt="Nadia" loading="lazy" />
+          </div>
+          <div class="character__body">
+            <h3>Nadia</h3>
+            <p class="role">Estudante • T4</p>
+            <p>Curiosa e determinada, desafia a narrativa que Joe constrói.</p>
+            <button class="btn ghost sm" data-modal="nadia">Saiba mais</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- CURIOSIDADES -->
+    <section id="curiosidades" class="section section--alt container">
+      <header class="section__header">
+        <h2>Curiosidades</h2>
+      </header>
+      <div class="grid grid--two">
+        <article class="fact">
+          <h3>Narrativa em primeira pessoa</h3>
+          <p>A voz interna de Joe funciona como comentário irônico e, ao mesmo tempo, confessional — aproximando
+            o público de sua racionalização moral.</p>
+        </article>
+        <article class="fact">
+          <h3>Crítica à cultura digital</h3>
+          <p>Redes sociais e pegadas digitais são usadas como ferramentas de controle, expondo o atrito entre
+            intimidade e exposição.</p>
+        </article>
+        <article class="fact">
+          <h3>Troca de cenários</h3>
+          <p>A mudança de cidades a cada temporada reforça a reinvenção do protagonista e o jogo de máscaras.</p>
+        </article>
+        <article class="fact">
+          <h3>Referências literárias</h3>
+          <p>Livrarias, autores e clássicos permeiam a trama, contrapondo idealismo romântico e violência.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- CONTATO / CTA -->
+    <section id="contato" class="section container">
+      <header class="section__header">
+        <h2>Contato</h2>
+        <p class="muted">Este é um projeto de fã, sem fins comerciais.</p>
+      </header>
+      <form class="form" onsubmit="return false">
+        <div class="grid grid--two">
+          <label class="form__field">
+            <span>Nome</span>
+            <input type="text" placeholder="Seu nome" required />
+          </label>
+          <label class="form__field">
+            <span>Email</span>
+            <input type="email" placeholder="seu@email.com" required />
+          </label>
+        </div>
+        <label class="form__field">
+          <span>Mensagem</span>
+          <textarea rows="5" placeholder="Escreva sua mensagem..."></textarea>
+        </label>
+        <button class="btn primary">Enviar</button>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer__inner">
+      <p>Fan portfolio • YOU (Netflix) • Design por você 😉</p>
+      <a href="#topo" class="btn ghost sm">Voltar ao topo</a>
+    </div>
+  </footer>
+
+  <!-- Modais de personagens -->
+  <div id="modals">
+    <!-- Joe -->
+    <dialog id="modal-joe" class="modal">
+      <h3>Joe Goldberg</h3>
+      <p>
+        Observador, literário e perigosamente persuasivo. Sua narrativa interna é
+        um manual de autojustificativas — onde gesto romântico e invasão de privacidade
+        se confundem.
+      </p>
+      <button class="btn ghost sm" data-close>Fechar</button>
+    </dialog>
+
+    <dialog id="modal-beck" class="modal">
+      <h3>Guinevere Beck</h3>
+      <p>
+        Escritora em formação, luta entre autenticidade e aprovação. A relação com Joe
+        evidencia a vulnerabilidade diante do olhar idealizador.
+      </p>
+      <button class="btn ghost sm" data-close>Fechar</button>
+    </dialog>
+
+    <dialog id="modal-love" class="modal">
+      <h3>Love Quinn</h3>
+      <p>
+        Amor e violência lado a lado. Love encarna um espelho de Joe — desejo de controle
+        travestido de proteção.
+      </p>
+      <button class="btn ghost sm" data-close>Fechar</button>
+    </dialog>
+
+    <dialog id="modal-candace" class="modal">
+      <h3>Candace Stone</h3>
+      <p>
+        Retorna como fantasma do passado para romper a farsa de normalidade e cobrar
+        consequências.
+      </p>
+      <button class="btn ghost sm" data-close>Fechar</button>
+    </dialog>
+
+    <dialog id="modal-forty" class="modal">
+      <h3>Forty Quinn</h3>
+      <p>
+        Genius caótico, sensível e autocentrado. Sua trajetória aponta para os limites
+        entre tutela familiar e autonomia.
+      </p>
+      <button class="btn ghost sm" data-close>Fechar</button>
+    </dialog>
+
+    <dialog id="modal-marienne" class="modal">
+      <h3>Marienne Bellamy</h3>
+      <p>
+        Ética e empática, representa um contraponto à romantização da obsessão,
+        enxergando fissuras que outros ignoram.
+      </p>
+      <button class="btn ghost sm" data-close>Fechar</button>
+    </dialog>
+
+    <dialog id="modal-kate" class="modal">
+      <h3>Kate</h3>
+      <p>
+        Poder e lucidez. Com estratégia e frieza, Kate testa as versões que Joe
+        vende de si mesmo.
+      </p>
+      <button class="btn ghost sm" data-close>Fechar</button>
+    </dialog>
+
+    <dialog id="modal-nadia" class="modal">
+      <h3>Nadia</h3>
+      <p>
+        Curiosidade intelectual e coragem moral; sua teimosia em buscar a verdade
+        a coloca em rota de colisão com Joe.
+      </p>
+      <button class="btn ghost sm" data-close>Fechar</button>
+    </dialog>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
